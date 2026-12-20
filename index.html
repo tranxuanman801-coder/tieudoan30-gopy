@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tiểu đoàn 30 - Hòm thư góp ý</title>
+<title>Hòm thư Tiểu đoàn 30</title>
 <style>
 :root{--navy:#0a3a8c;--navy-d:#08296b;--blue:#1565d8;--bg:#f2f6fc;--ink:#10213f;--mut:#5b6b87;--line:#d9e2f1;--green:#2e9e5b;--red:#d11a2a}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -63,6 +63,68 @@ textarea{min-height:82px;resize:vertical}
 .stat .n{font-size:30px;font-weight:700;color:var(--navy-d)}
 .stat .k{font-size:16px}
 .hide{display:none!important}
+/* trang chủ: ảnh lớn + trượt */
+#top .hinner{min-height:clamp(340px,52vh,600px)}
+.slides{position:absolute;inset:0}
+.slides .sl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease}
+.slides .sl.on{opacity:1}
+.shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,41,107,.9) 0%,rgba(10,58,140,.6) 45%,rgba(21,101,216,.05) 100%)}
+.dots{position:absolute;left:0;right:0;bottom:56px;display:flex;gap:9px;justify-content:center;z-index:3}
+.dots button{width:12px;height:12px;border-radius:50%;border:0;background:rgba(255,255,255,.55);cursor:pointer;padding:0}
+.dots button.on{background:#ffd21f;transform:scale(1.2)}
+.kpis{max-width:880px;margin:-38px auto 0;position:relative;z-index:4;padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.kp{background:#fff;border-radius:14px;box-shadow:0 6px 22px rgba(10,58,140,.16);text-align:center;padding:20px 10px}
+.kp svg{width:38px;height:38px;margin-bottom:4px}
+.kp .n{font-size:38px;font-weight:800;color:var(--navy-d);line-height:1.1}
+.kp .k{font-size:17px;color:var(--mut);font-weight:600}
+.gen{max-width:1100px;margin:26px auto 44px;padding:0 24px}
+.gen .cb{padding:22px 32px 28px}
+.gen p{font-size:17.5px;line-height:1.75;margin-top:14px;text-align:justify}
+.gen p:first-child{margin-top:0}
+/* trang góp ý */
+.gwrap{max-width:900px;margin:0 auto;padding:26px 20px 40px;display:grid;gap:22px}
+.idopts{display:grid;gap:10px}
+.idopt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:#f7f9fd;cursor:pointer;transition:.2s}
+.idopt:has(input:checked){border-color:var(--blue);background:#eaf2ff;box-shadow:0 0 0 3px rgba(21,101,216,.12)}
+.idopt input{accent-color:var(--blue);width:20px;height:20px;margin-top:2px;flex:none}
+.idopt b{display:block;font-size:17px;color:var(--navy-d)}
+.idopt small{display:block;font-size:15px;color:var(--mut);margin-top:2px}
+.code{font-size:22px;letter-spacing:1.5px;color:#0a3a8c;user-select:all}
+.copy{margin-left:8px;border:1px solid #1d7a45;background:#fff;color:#1d7a45;border-radius:6px;padding:3px 12px;font:inherit;font-size:14px;cursor:pointer}
+.lk{display:flex;gap:10px;flex-wrap:wrap}.lk input{flex:1;min-width:200px}
+.lk .btn{margin:0;width:auto;padding:10px 26px}
+#lkout{display:none;margin-top:14px;padding:12px 16px;border-radius:8px;background:#eef3fb;color:#1e4a8c;line-height:1.7}
+/* sơ đồ tổ chức */
+.orgwrap{background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(10,58,140,.1);padding:26px 20px 230px;text-align:center}
+.orgwrap h3{font-size:clamp(24px,3vw,34px);color:var(--navy-d)}
+.orgwrap .sub{color:var(--mut);margin:6px 0 26px}
+.onode{position:relative;margin:0 auto;border-radius:14px;padding:18px 22px;cursor:pointer;outline:none;transition:.2s}
+.onode .cap{font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:.75;font-weight:600}
+.onode .tt{font-size:22px;font-weight:800;margin:4px 0}
+.onode .ss{font-size:15px;opacity:.85}
+.onode .cnt{display:inline-block;margin-top:10px;font-size:13.5px;padding:3px 14px;border-radius:20px;background:rgba(255,255,255,.85);color:var(--navy-d);font-weight:600}
+.o1{width:min(600px,100%);background:linear-gradient(135deg,#08296b,#0a3a8c);color:#fff;border-top:6px solid #d9a82b}
+.o2{width:min(520px,100%);background:#eaf2ff;border:2px solid var(--blue);color:var(--navy-d)}
+.o3{background:#fff;border:1px solid var(--line);box-shadow:0 2px 10px rgba(10,58,140,.1);color:var(--ink);padding:16px 10px}
+.o3 .cnt{background:#eaf2ff}
+.onode:hover,.onode:focus-visible{transform:translateY(-3px);box-shadow:0 8px 22px rgba(10,58,140,.25)}
+.oline{width:2px;height:32px;background:#7ea0d8;margin:0 auto}
+.l3{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.l3::before{content:"";position:absolute;top:-20px;left:12.5%;right:12.5%;height:2px;background:#7ea0d8}
+.l3 .onode{width:100%}
+.l3 .onode::before{content:"";position:absolute;top:-20px;left:50%;width:2px;height:20px;background:#7ea0d8}
+.pop{display:none;position:absolute;z-index:30;left:50%;top:calc(100% + 8px);transform:translateX(-50%);width:max(100%,290px);background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(10,58,140,.3);padding:10px 14px;text-align:left}
+.onode:hover .pop,.onode:focus-within .pop,.onode.open .pop{display:block}
+.onode:hover,.onode:focus-within,.onode.open{z-index:40}
+.pop .pr{padding:8px 0;border-bottom:1px solid #e6edf8;line-height:1.35}
+.pop .pr:last-child{border:0}
+.pop .rk{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--navy);border-radius:4px;padding:1px 8px;margin-right:6px}
+.pop b{font-size:16px}
+.pop small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.pop .em{color:var(--mut);padding:8px 0;font-size:14.5px}
+@media(max-width:1000px){.l3{grid-template-columns:1fr 1fr}.l3::before{display:none}.l3 .onode::before{display:none}.orgwrap{padding-bottom:40px}.pop{position:static;transform:none;width:100%;margin-top:10px;box-shadow:none}.onode:hover .pop{display:none}.onode.open:hover .pop,.onode.open .pop{display:block}.kpis{grid-template-columns:1fr 1fr;gap:10px}.kp .n{font-size:30px}.kp .k{font-size:14.5px}.gen .cb{padding:16px}}
+@media(max-width:560px){.l3{grid-template-columns:1fr}}
+
 .cam{display:flex;align-items:flex-start;gap:10px;margin-top:16px;font-size:16px;cursor:pointer;line-height:1.45}
 .cam input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--blue)}
 .cam.err{color:#b3202c}
@@ -238,63 +300,24 @@ footer{background:linear-gradient(90deg,#08296b,#0b3f9a);color:#fff}
 
 <section class="hero v-home" id="top">
  <div class="bld" aria-hidden="true"></div>
+ <div class="slides" id="slides" aria-hidden="true">
+  <div class="sl" style="background-image:url(images/anh1.jpg)"></div>
+  <div class="sl" style="background-image:url(images/anh2.jpg)"></div>
+  <div class="sl" style="background-image:url(images/anh3.jpg)"></div>
+ </div>
+ <div class="shade"></div>
  <div class="hinner">
   <div class="htxt">
    <div class="t">
     <svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 10V10l-8 5-8-5v7z"/></svg>
-    <h2>HỘM THƯ GÓP Ý</h2>
+    <h2>HÒM THƯ TIỂU ĐOÀN 30</h2>
    </div>
    <p>Mọi ý kiến đóng góp của bạn sẽ được tiếp nhận, xem xét và xử lý một cách nghiêm túc, góp phần xây dựng Tiểu đoàn 30 ngày càng tốt đẹp hơn!</p>
    <a class="cta" href="#gopy">✎ Gửi góp ý ngay</a>
   </div>
-  <svg class="env" viewBox="0 0 340 220" fill="none">
-   <rect x="10" y="80" width="250" height="125" rx="8" fill="#e9f1fd" transform="rotate(-4 135 140)"/>
-   <path d="M18 92l115 80 118-92" stroke="#9db9e6" stroke-width="3" transform="rotate(-4 135 140)"/>
-   <rect x="55" y="28" width="150" height="100" rx="6" fill="#fff" transform="rotate(-4 130 80)"/>
-   <g stroke="#8fb0e8" stroke-width="7" stroke-linecap="round"><path d="M80 58h95M80 78h95M80 98h60"/></g>
-   <path d="M250 35l-45 20 18 6 5 18 8-12 14 8z" fill="#fff"/>
-   <path d="M270 25l-8 6M285 40l-10 2" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/>
-   <path d="M225 120c30-25 60-10 55 15" stroke="#cfe0fb" stroke-width="2" stroke-dasharray="6 6"/>
-  </svg>
  </div>
+ <div class="dots" id="dots"><button type="button" aria-label="Ảnh 1"></button><button type="button" aria-label="Ảnh 2"></button><button type="button" aria-label="Ảnh 3"></button></div>
 </section>
-
-<div class="modal" id="modal" aria-hidden="true">
- <div class="card mcard" role="dialog" aria-label="Gửi góp ý của bạn">
-  <div class="ch"><svg viewBox="0 0 24 24"><path d="M3 21v-4l11-11 4 4L7 21zM16 4l2-2 4 4-2 2z"/></svg>Gửi góp ý của bạn<button type="button" class="x" id="xclose" aria-label="Đóng">×</button></div>
-  <form class="cb" id="form" novalidate>
-   <label class="l" for="don"><b>1.</b> Đơn vị tiếp nhận<i>*</i></label>
-   <select id="don" required>
-    <option value="">Chọn đơn vị tiếp nhận...</option>
-    <option>Đại Đội 14</option><option>Đại Đội 15</option><option>Đại Đội 16</option><option>Tiểu Đoàn Bộ</option>
-   </select>
-   <label class="l" for="nhom"><b>2.</b> Chọn nhóm nội dung<i>*</i></label>
-   <select id="nhom" required>
-    <option value="">Chọn nhóm nội dung...</option>
-    <option>Học tập</option><option>Cơ sở vật chất</option><option>Đời sống sinh hoạt</option><option>Rèn luyện – Kỷ luật</option><option>Hoạt động phong trào</option><option>Khác</option>
-   </select>
-   <label class="l" for="tieude"><b>3.</b> Tiêu đề tóm tắt<i>*</i></label>
-   <input type="text" id="tieude" placeholder="Nhập tiêu đề tóm tắt..." maxlength="120" required>
-   <label class="l" for="noidung"><b>4.</b> Nội dung chi tiết<i>*</i></label>
-   <textarea id="noidung" placeholder="Nhập nội dung góp ý của bạn..." required></textarea>
-   <label class="l"><b>5.</b> Chế độ danh tính<i>*</i></label>
-   <div class="radios">
-    <label><input type="radio" name="dt" value="Công khai" checked>Công khai</label>
-    <label><input type="radio" name="dt" value="Bảo mật danh tính">Bảo mật danh tính</label>
-    <label><input type="radio" name="dt" value="Ẩn danh">Ẩn danh</label>
-   </div>
-   <label class="l" for="hoten"><b>6.</b> Họ và tên<i class="idreq">*</i></label>
-   <input type="text" id="hoten" placeholder="Nhập họ và tên..." maxlength="80" required>
-   <label class="l" for="lop"><b>7.</b> Lớp<i class="idreq">*</i></label>
-   <select id="lop" required><option value="">Chọn trung đội...</option><option>Trung đội 1</option><option>Trung đội 2</option><option>Trung đội 3</option><option>Trung đội 4</option><option>Trung đội 5</option><option>Trung đội 6</option><option>Trung đội 7</option><option>Trung đội 8</option><option>Trung đội 9</option><option>Trung đội 10</option><option>Trung đội 11</option></select>
-   <label class="l" for="lienlac"><b>8.</b> Số điện thoại hoặc email<i class="idreq">*</i></label>
-   <input type="text" id="lienlac" placeholder="Nhập số điện thoại hoặc email..." maxlength="80" required>
-   <label class="cam"><input type="checkbox" id="cam"><span>Tôi xác nhận nội dung góp ý trung thực, mang tính xây dựng và không chứa tài liệu mật, bí mật nhà nước, thông tin SSCĐ, phương án tác chiến hoặc khí tài quân sự.</span></label>
-   <button class="btn" type="submit"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>Gửi góp ý</button>
-   <div class="msg" id="msg"></div>
-  </form>
- </div>
-</div>
 
 <div class="modal" id="lmodal" aria-hidden="true">
  <div class="card mcard" style="max-width:440px" role="dialog" aria-label="Đăng nhập quản trị">
@@ -310,25 +333,76 @@ footer{background:linear-gradient(90deg,#08296b,#0b3f9a);color:#fff}
  </div>
 </div>
 
-<main class="v-home">
- <div class="side">
-  <div class="card">
-   <div class="ch" style="font-size:20px;padding:12px 24px"><svg viewBox="0 0 24 24"><path d="M3 11h4v10H3zm7-8h4v18h-4zm7 5h4v13h-4z"/></svg>Thống kê nhanh</div>
-   <div class="stats">
-    <div class="stat"><svg viewBox="0 0 24 24"><path fill="#1e88e5" d="M12 2C6.5 2 2 5.800 2 10.500c0 2.500 1.300 4.700 3.400 6.200L4.500 21l4.400-2.300c1 .3 2 .4 3.100.4 5.500 0 10-3.800 10-8.600S17.500 2 12 2z"/><g fill="#fff"><circle cx="8" cy="10.500" r="1.300"/><circle cx="12" cy="10.500" r="1.300"/><circle cx="16" cy="10.500" r="1.300"/></g></svg><div class="n" id="sTot">0</div><div class="k">Tổng góp ý</div></div>
-    <div class="stat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#2e9e5b"/><path d="M7 12.500l3.500 3.500L17 9" stroke="#fff" stroke-width="2.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="n" id="sDone">0</div><div class="k">Đã xử lý</div></div>
-    <div class="stat"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#1565d8" stroke-width="2.500"/><path d="M12 6v6l4 2" stroke="#1565d8" stroke-width="2.500" stroke-linecap="round"/></svg><div class="n" id="sWip">0</div><div class="k">Đang xử lý</div></div>
-   </div>
-  </div>
-
-  <div class="card">
-   <div class="ch" style="font-size:20px;padding:12px 24px"><svg viewBox="0 0 24 24"><path d="M3 10v4h3l7 4V6L6 10zm14.500 2a4.500 4.500 0 0 0-2.500-4v8a4.500 4.500 0 0 0 2.500-4z"/></svg>Góp ý công khai</div>
-   <div class="cb" style="padding:6px 22px 14px">
-    <div id="recent"></div>
-   </div>
+<section class="v-home kpis">
+ <div class="kp"><svg viewBox="0 0 24 24"><path fill="#1e88e5" d="M12 2C6.500 2 2 5.800 2 10.500c0 2.500 1.300 4.700 3.400 6.200L4.500 21l4.400-2.300c1 .3 2 .4 3.100.4 5.500 0 10-3.800 10-8.600S17.500 2 12 2z"/><g fill="#fff"><circle cx="8" cy="10.500" r="1.300"/><circle cx="12" cy="10.500" r="1.300"/><circle cx="16" cy="10.500" r="1.300"/></g></svg><div class="n" id="sTot">0</div><div class="k">Ý kiến đã tiếp nhận</div></div>
+ <div class="kp"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#2e9e5b"/><path d="M7 12.500l3.500 3.500L17 9" stroke="#fff" stroke-width="2.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="n" id="sDone">0</div><div class="k">Đã giải quyết</div></div>
+</section>
+<section class="v-home gen" id="gioithieuchung">
+ <div class="card">
+  <div class="ch"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>Giới thiệu chung về Tiểu đoàn 30</div>
+  <div class="cb">
+   <p>Tiểu đoàn 30 là đơn vị giàu truyền thống học tập và rèn luyện, chủ động đổi mới sáng tạo trong quản lý, giáo dục và rèn luyện bộ đội.</p>
+   <p>Đơn vị luôn chú trọng xây dựng môi trường văn hóa quân sự chính quy, lành mạnh, phát huy dân chủ ở cơ sở và lắng nghe kịp thời tâm tư, nguyện vọng, sáng kiến chính đáng của cán bộ, học viên, nhân viên, chiến sĩ.</p>
+   <p>Hệ thống Hòm thư Tiểu đoàn 30 được triển khai nhằm chuẩn hóa quy trình tiếp nhận, phân loại, giải quyết và phản hồi ý kiến theo đúng phân cấp Đại đội – Tiểu đoàn, bảo đảm công khai, minh bạch và bảo mật danh tính người gửi.</p>
   </div>
  </div>
-</main>
+</section>
+
+<!-- ===== TRANG GỬI GÓP Ý ===== -->
+<div id="view-gopy" class="hide">
+ <section class="hero ihero" id="ghero">
+  <div class="hinner">
+   <div class="ic">
+    <h2>GỬI GÓP Ý</h2>
+    <div class="s">Hòm thư Tiểu đoàn 30 – Lắng nghe, tiếp nhận và phản hồi</div>
+    <div class="stline"><i></i><svg viewBox="0 0 40 40"><polygon points="20,2 25,15 39,15 28,24 32,38 20,29 8,38 12,24 1,15 15,15" fill="#ffd21f"/></svg><i></i></div>
+   </div>
+  </div>
+ </section>
+ <div class="gwrap">
+  <div class="card">
+   <div class="ch"><svg viewBox="0 0 24 24"><path d="M3 21v-4l11-11 4 4L7 21zM16 4l2-2 4 4-2 2z"/></svg>Gửi góp ý của bạn</div>
+   <form class="cb" id="form" novalidate>
+   <label class="l" for="don"><b>1.</b> Đơn vị tiếp nhận<i>*</i></label>
+   <select id="don" required>
+    <option value="">Chọn đơn vị tiếp nhận...</option>
+    <option>Đại Đội 14</option><option>Đại Đội 15</option><option>Đại Đội 16</option><option>Tiểu Đoàn Bộ</option>
+   </select>
+   <label class="l" for="nhom"><b>2.</b> Chọn nhóm nội dung<i>*</i></label>
+   <select id="nhom" required>
+    <option value="">Chọn nhóm nội dung...</option>
+    <option>Học tập</option><option>Cơ sở vật chất</option><option>Đời sống sinh hoạt</option><option>Rèn luyện – Kỷ luật</option><option>Hoạt động phong trào</option><option>Khác</option>
+   </select>
+   <label class="l" for="tieude"><b>3.</b> Tiêu đề tóm tắt<i>*</i></label>
+   <input type="text" id="tieude" placeholder="Nhập tiêu đề tóm tắt..." maxlength="120" required>
+   <label class="l" for="noidung"><b>4.</b> Nội dung chi tiết<i>*</i></label>
+   <textarea id="noidung" placeholder="Nhập nội dung góp ý của bạn..." required></textarea>
+   <label class="l"><b>5.</b> Chế độ danh tính<i>*</i></label>
+   <div class="idopts">
+    <label class="idopt"><input type="radio" name="dt" value="Công khai" checked><span><b>Công khai</b><small>Cán bộ xử lý xem được; tra cứu chỉ cần SĐT/Email.</small></span></label>
+    <label class="idopt"><input type="radio" name="dt" value="Bảo mật danh tính"><span><b>Bảo mật danh tính</b><small>Mã hóa riêng; chỉ Chỉ huy Tiểu đoàn được xem.</small></span></label>
+    <label class="idopt"><input type="radio" name="dt" value="Ẩn danh"><span><b>Ẩn danh</b><small>Không khai báo tên; chỉ dùng 1 mã tiếp nhận để tra cứu.</small></span></label>
+   </div>
+   <label class="l" for="hoten"><b>6.</b> Họ và tên<i class="idreq">*</i></label>
+   <input type="text" id="hoten" placeholder="Nhập họ và tên..." maxlength="80" required>
+   <label class="l" for="lop"><b>7.</b> Lớp<i class="idreq">*</i></label>
+   <select id="lop" required><option value="">Chọn trung đội...</option><option>Trung đội 1</option><option>Trung đội 2</option><option>Trung đội 3</option><option>Trung đội 4</option><option>Trung đội 5</option><option>Trung đội 6</option><option>Trung đội 7</option><option>Trung đội 8</option><option>Trung đội 9</option><option>Trung đội 10</option><option>Trung đội 11</option></select>
+   <label class="l" for="lienlac"><b>8.</b> Số điện thoại hoặc email<i class="idreq">*</i></label>
+   <input type="text" id="lienlac" placeholder="Nhập số điện thoại hoặc email..." maxlength="80" required>
+   <label class="cam"><input type="checkbox" id="cam"><span>Tôi xác nhận nội dung góp ý trung thực, mang tính xây dựng và không chứa tài liệu mật, bí mật nhà nước, thông tin SSCĐ, phương án tác chiến hoặc khí tài quân sự.</span></label>
+   <button class="btn" type="submit"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>Gửi góp ý</button>
+   <div class="msg" id="msg"></div>
+  </form>
+  </div>
+  <div class="card">
+   <div class="ch"><svg viewBox="0 0 24 24"><path d="M15.500 14h-.8l-.3-.3A6.500 6.500 0 1 0 14 15.500l.3.3v.8l5 5 1.500-1.500zm-6 0a4.500 4.500 0 1 1 0-9 4.500 4.500 0 0 1 0 9z"/></svg>Tra cứu bằng mã tiếp nhận</div>
+   <form class="cb" id="lkform" novalidate>
+    <div class="lk"><input type="text" id="lkcode" placeholder="Nhập mã tiếp nhận, ví dụ TD30-ABCD2345" maxlength="40"><button class="btn" type="submit">Tra cứu</button></div>
+    <div id="lkout"></div>
+   </form>
+  </div>
+ </div>
+</div>
 
 <!-- ===== TRANG GIỚI THIỆU ===== -->
 <div id="view-intro" class="hide">
@@ -426,16 +500,11 @@ try{
 }catch(e){console.error(e)}
 var pub=[]; // bản công khai (không chứa nội dung, người gửi) dùng cho thống kê + danh sách trang chủ
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var user='<div class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.500"/><path d="M3 21c0-4.500 4-7 9-7s9 2.500 9 7z"/></svg></div>';
-function row(x){return '<div class="item">'+user+'<div class="tx"><div class="tt">'+esc(x.t)+'</div><div class="mt">'+esc(x.d)+' • '+(/^Trung/.test(x.l||'')?'':'Lớp ')+esc(x.l||'')+'</div></div><span class="badge '+(x.s==='ok'?'b-ok':'b-wip')+'">'+(x.s==='ok'?'Đã xử lý':'Đang xử lý')+'</span></div>'}
 function fmt(n){return n.toLocaleString('vi-VN')}
 function render(){
- var open=pub.filter(function(x){return x.m==='Công khai'});
- document.getElementById('recent').innerHTML=open.length?open.slice(0,4).map(row).join(''):'<div style="padding:16px 0;color:#6b7a90;text-align:center">Chưa có góp ý nào.</div>';
  var nd=pub.filter(function(x){return x.s==='ok'}).length;
  document.getElementById('sTot').textContent=fmt(pub.length);
  document.getElementById('sDone').textContent=fmt(nd);
- document.getElementById('sWip').textContent=fmt(pub.length-nd);
 }
 function startPublic(){
  if(!READY)return;
@@ -444,6 +513,12 @@ function startPublic(){
  },function(err){console.error(err)});
 }
 
+function makeCode(){
+ var al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',a=new Uint8Array(8),o='';
+ (window.crypto||window.msCrypto).getRandomValues(a);
+ for(var i=0;i<8;i++)o+=al.charAt(a[i]%al.length);
+ return 'TD30-'+o;
+}
 function curDt(){return document.querySelector('input[name=dt]:checked').value}
 function syncDt(){
  var anon=curDt()==='Ẩn danh';
@@ -466,22 +541,21 @@ document.getElementById('form').addEventListener('submit',function(e){
  if(!READY){bad('Hệ thống chưa kết nối máy chủ. Vui lòng thử lại sau.');return}
  var now=new Date(),pd=function(n){return('0'+n).slice(-2)};
  var hn=anon?'':document.getElementById('hoten').value.trim(),lop=anon?'—':document.getElementById('lop').value,ll=anon?'':document.getElementById('lienlac').value.trim();
- var mode=curDt(),isPub=mode==='Công khai',dd=pd(now.getDate())+'/'+pd(now.getMonth()+1)+'/'+now.getFullYear();
- var id=DB.collection('gopy').doc().id,ts=firebase.firestore.FieldValue.serverTimestamp();
+ var mode=curDt(),dd=pd(now.getDate())+'/'+pd(now.getMonth()+1)+'/'+now.getFullYear();
+ var id=makeCode(),ts=firebase.firestore.FieldValue.serverTimestamp();
  var full={d:dd,tm:pd(now.getHours())+':'+pd(now.getMinutes()),ts:ts,s:'wip',
   t:document.getElementById('tieude').value.trim(),nd:document.getElementById('noidung').value.trim(),
   don:document.getElementById('don').value,nhom:document.getElementById('nhom').value,
   m:mode,bm:mode==='Bảo mật danh tính',l:lop,hn:hn,ll:ll,who:anon?'':hn+' – '+lop+' – '+ll};
  var open={d:dd,ts:ts,s:'wip',m:mode,don:full.don};
- if(isPub){open.t=full.t;open.l=lop}
  var btn=form.querySelector('button[type=submit]');btn.disabled=true;
  m.style.background='#eef3fb';m.style.color='#1e4a8c';m.textContent='Đang gửi góp ý...';
  var b=DB.batch();b.set(DB.collection('gopy').doc(id),full);b.set(DB.collection('cong').doc(id),open);
  b.commit().then(function(){
   btn.disabled=false;form.reset();syncDt();
   m.style.background='#e5f6ec';m.style.color='#1d7a45';
-  m.textContent='Cảm ơn bạn! Góp ý đã được gửi tới quản trị và đang chờ xử lý.';
-  setTimeout(function(){m.style.display='none';closeM()},2500);
+  m.innerHTML='Cảm ơn bạn! Góp ý đã được gửi tới quản trị và đang chờ xử lý.<br>Mã tiếp nhận của bạn: <b class="code">'+id+'</b><button type="button" class="copy" id="copyCode">Sao chép</button><br><small>Hãy lưu lại mã này để tra cứu kết quả xử lý.</small>';
+  document.getElementById('copyCode').onclick=function(){try{navigator.clipboard.writeText(id);this.textContent='Đã sao chép'}catch(e){}};
  }).catch(function(err){
   console.error(err);btn.disabled=false;
   bad('Không gửi được góp ý. Vui lòng kiểm tra kết nối mạng và thử lại.');
@@ -495,21 +569,18 @@ burger.onclick=function(){nav.classList.toggle('open')};
 nav.addEventListener('click',function(e){if(e.target.closest('a'))nav.classList.remove('open')});
 var links=[].slice.call(nav.querySelectorAll('a'));
 links.forEach(function(a){a.addEventListener('click',function(){links.forEach(function(x){x.classList.remove('on')});a.classList.add('on')})});
-// popup góp ý
-var modal=document.getElementById('modal');
+// trang gửi góp ý
 function setActive(h){links.forEach(function(x){x.classList.toggle('on',x.getAttribute('href')===h)})}
-function openM(){document.getElementById('msg').style.display='none';modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setActive('#gopy');modal.scrollTop=0;setTimeout(function(){document.getElementById('don').focus()},50)}
 var curView='home';
-function closeM(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';setActive(viewHref())}
+function openM(){document.getElementById('msg').style.display='none';showView('gopy');window.scrollTo({top:0});setActive('#gopy')}
+function closeM(){showView('home');window.scrollTo({top:0});setActive('#top')}
 [].forEach.call(document.querySelectorAll('a[href="#gopy"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();openM()})});
-document.getElementById('xclose').onclick=closeM;
-modal.addEventListener('mousedown',function(e){if(e.target===modal)closeM()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeM()});
 // ===== chuyển trang Trang chủ <-> Giới thiệu =====
 function showView(v){
  curView=v;
  [].forEach.call(document.querySelectorAll('.v-home'),function(e){e.classList.toggle('hide',v!=='home')});
  document.getElementById('view-intro').classList.toggle('hide',v!=='intro');
+ document.getElementById('view-gopy').classList.toggle('hide',v!=='gopy');
  document.getElementById('view-admin').classList.toggle('hide',v!=='admin');
 }
 [].forEach.call(document.querySelectorAll('a[href^="#"]'),function(a){
@@ -528,7 +599,7 @@ function showView(v){
  });
 });
 // hình tòa nhà cho banner Giới thiệu
-(function(){var b=document.querySelector('#top .bld').cloneNode(true),w=b.querySelector('#wins');if(w)w.removeAttribute('id');document.getElementById('ihero').insertBefore(b,document.getElementById('ihero').firstChild)})();
+['ihero','ghero'].forEach(function(id){var h=document.getElementById(id),b=document.querySelector('#top .bld').cloneNode(true),w=b.querySelector('#wins');if(w)w.removeAttribute('id');h.insertBefore(b,h.firstChild)});
 
 // ===== nội dung trang Giới thiệu (sửa tại đây) =====
 var ICO={
@@ -538,7 +609,8 @@ var ICO={
 };
 var person='<div class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.500"/><path d="M3 21c0-4.500 4-7 9-7s9 2.500 9 7z"/></svg></div>';
 var INTRO={
- org:[
+ org:[],
+ _org:[
   {t:'Ban Chỉ Huy Tiểu Đoàn',i:'star',c:[
    {r:'Tiểu đoàn trưởng',n:'Phạm Việt Dũng',d:'Trung tá'},
    {r:'Chính trị viên',n:'Nguyễn Trường Sinh',d:'Trung tá'},
@@ -561,8 +633,41 @@ var INTRO={
    {r:'Hoạt động 3',n:'Cập nhật nội dung tại đây',d:'Thời gian'}]}
  ]
 };
+// ===== SƠ ĐỒ TỔ CHỨC (sửa quân hàm, chức vụ, họ tên tại đây) =====
+var ORG={
+ l1:{cap:'Cấp 1 • Lãnh đạo, chỉ huy',t:'BAN CHỈ HUY TIỂU ĐOÀN 30',s:'Tiểu đoàn trưởng • Chính trị viên Tiểu đoàn',c:[
+  {d:'Trung tá',r:'Tiểu đoàn trưởng',n:'Phạm Việt Dũng'},
+  {d:'Trung tá',r:'Chính trị viên',n:'Nguyễn Trường Sinh'},
+  {d:'Trung tá',r:'Phó tiểu đoàn trưởng',n:'Nguyễn Đình Quý'}]},
+ l2:{cap:'Cấp 2 • Cơ quan tham mưu',t:'TRỢ LÝ',s:'Hậu cần, Văn thư',c:[
+  {d:'Quân hàm',r:'Trợ lý hậu cần',n:'Họ và tên'},
+  {d:'Quân hàm',r:'Trợ lý văn thư',n:'Họ và tên'}]},
+ l3:[
+  {t:'Đại đội 14',s:'Đại đội trưởng • Chính trị viên',c:[{d:'Quân hàm',r:'Đại đội trưởng',n:'Họ và tên'},{d:'Quân hàm',r:'Chính trị viên phó đại đội',n:'Họ và tên'},{d:'Quân hàm',r:'Phó đại đội trưởng',n:'Họ và tên'}]},
+  {t:'Đại đội 15',s:'Đại đội trưởng • Chính trị viên',c:[{d:'Quân hàm',r:'Đại đội trưởng',n:'Họ và tên'},{d:'Quân hàm',r:'Chính trị viên phó đại đội',n:'Họ và tên'},{d:'Quân hàm',r:'Phó đại đội trưởng',n:'Họ và tên'}]},
+  {t:'Đại đội 16',s:'Đại đội trưởng • Chính trị viên',c:[{d:'Quân hàm',r:'Đại đội trưởng',n:'Họ và tên'},{d:'Quân hàm',r:'Chính trị viên phó đại đội',n:'Họ và tên'},{d:'Quân hàm',r:'Phó đại đội trưởng',n:'Họ và tên'}]},
+  {t:'Tiểu đoàn bộ',s:'Chỉ huy, cơ quan Tiểu đoàn',c:[]}
+ ]
+};
+function popHtml(c){
+ return '<div class="pop">'+(c.length?c.map(function(x){return '<div class="pr"><span class="rk">'+esc(x.d)+'</span><b>'+esc(x.n)+'</b><small>'+esc(x.r)+'</small></div>'}).join(''):'<div class="em">Chưa cập nhật cán bộ.</div>')+'</div>';
+}
+function nodeHtml(cls,cap,t,s,c){
+ return '<div class="onode '+cls+'" tabindex="0">'+(cap?'<div class="cap">'+esc(cap)+'</div>':'')+'<div class="tt">'+esc(t)+'</div><div class="ss">'+esc(s)+'</div><span class="cnt">'+c.length+' cán bộ ▾</span>'+popHtml(c)+'</div>';
+}
+function orgHtml(){
+ return '<div class="orgwrap"><h3>Sơ đồ tổ chức Tiểu đoàn 30</h3><div class="sub">Di chuột vào từng khối để xem danh sách cán bộ (trên điện thoại: bấm vào khối)</div>'+
+  nodeHtml('o1',ORG.l1.cap,ORG.l1.t,ORG.l1.s,ORG.l1.c)+'<div class="oline"></div>'+
+  nodeHtml('o2',ORG.l2.cap,ORG.l2.t,ORG.l2.s,ORG.l2.c)+'<div class="oline"></div>'+
+  '<div class="l3">'+ORG.l3.map(function(x){return nodeHtml('o3','Cấp 3',x.t,x.s,x.c)}).join('')+'</div></div>';
+}
 function showTab(k){
  [].forEach.call(document.querySelectorAll('.tab'),function(b){b.classList.toggle('on',b.dataset.tab===k)});
+ if(k==='org'){
+  var ip=document.getElementById('ipanels');ip.innerHTML=orgHtml();
+  [].forEach.call(ip.querySelectorAll('.onode'),function(n){n.addEventListener('click',function(){var was=n.classList.contains('open');[].forEach.call(ip.querySelectorAll('.onode.open'),function(o){o.classList.remove('open')});if(!was)n.classList.add('open')})});
+  return;
+ }
  document.getElementById('ipanels').innerHTML=INTRO[k].map(function(p){
   return '<div class="card ip"><div class="ch">'+ICO[p.i]+esc(p.t)+'</div><div class="cols">'+
    p.c.map(function(x){return '<div class="colm">'+person+'<div class="rl">'+esc(x.r)+'</div>'+(x.l?'<div class="rlist">'+x.l.map(function(i){return '<div class="ri"><span>'+esc(i.r)+'</span><b>'+esc(i.n)+'</b></div>'}).join('')+'</div>':'<div class="nm">'+esc(x.n)+'</div><div class="dt">'+esc(x.d)+'</div>')+'</div>'}).join('')+
@@ -579,7 +684,7 @@ function isAdmin(){return !!ME}
 function adminName(){return ME?ME.u:''}
 function acct(){return ME}
 var lmodal=document.getElementById('lmodal'),loginLink=document.getElementById('loginLink'),adminLink=document.getElementById('adminLink');
-function viewHref(){return curView==='intro'?'#gioithieu':curView==='admin'?'#quantri':'#top'}
+function viewHref(){return curView==='gopy'?'#gopy':curView==='intro'?'#gioithieu':curView==='admin'?'#quantri':'#top'}
 function seenKey(){return 'tb30_seen_'+UID}
 function lastSeen(){try{return +localStorage.getItem(seenKey())||0}catch(e){return 0}}
 function tsMs(x){return x.ts&&x.ts.toMillis?x.ts.toMillis():Date.now()}
@@ -738,6 +843,25 @@ document.getElementById('aexp').addEventListener('click',function(){
  filteredAdmin().forEach(function(x){rows.push([x.d+' '+(x.tm||''),x.don,x.nhom,x.t,x.nd,x.m,whoFor(x),stLabel(x.s)])});
  var csv='\ufeff'+rows.map(function(r){return r.map(function(c){c=String(c==null?'':c);if(/^[=+\-@\t\r]/.test(c))c="'"+c;return '"'+c.replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='gop-y-tieu-doan-30.csv';document.body.appendChild(a);a.click();a.remove();
+});
+(function(){
+ var sl=[].slice.call(document.querySelectorAll('#slides .sl')),dt=[].slice.call(document.querySelectorAll('#dots button')),i=0,t;
+ function go(n){i=(n+sl.length)%sl.length;sl.forEach(function(e,k){e.classList.toggle('on',k===i)});dt.forEach(function(e,k){e.classList.toggle('on',k===i)})}
+ function run(){clearInterval(t);t=setInterval(function(){go(i+1)},5000)}
+ dt.forEach(function(b,k){b.onclick=function(){go(k);run()}});go(0);run();
+})();
+document.getElementById('lkform').addEventListener('submit',function(e){
+ e.preventDefault();
+ var out=document.getElementById('lkout'),c=document.getElementById('lkcode').value.trim().toUpperCase();
+ out.style.display='block';
+ if(!/^[A-Z0-9\-]{6,40}$/.test(c)){out.textContent='Mã tiếp nhận không hợp lệ.';return}
+ if(!READY){out.textContent='Hệ thống chưa kết nối máy chủ.';return}
+ out.textContent='Đang tra cứu...';
+ DB.collection('cong').doc(c).get().then(function(d){
+  if(!d.exists){out.textContent='Không tìm thấy mã tiếp nhận này.';return}
+  var x=d.data();
+  out.innerHTML='Mã: <b>'+esc(c)+'</b><br>Ngày tiếp nhận: '+esc(x.d)+'<br>Đơn vị tiếp nhận: '+esc(x.don)+'<br>Trạng thái: <b>'+(x.s==='ok'?'Đã giải quyết':'Đang xử lý')+'</b>';
+ }).catch(function(){out.textContent='Không tra cứu được. Vui lòng thử lại.'});
 });
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&ME&&curView==='admin')markSeen()});
 syncAuth();
